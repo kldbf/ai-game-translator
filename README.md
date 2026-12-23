@@ -1,9 +1,26 @@
-Markdown
-# AI Game Translator
+# AI Game Translator — 多引擎 / 多语言 / 多 API 本地翻译器
 
-基于 Python 标准库编写的本地多 API 文本翻译图形界面工具，用于学习交流 Python GUI、HTTP 桥接与 API 调用设计。
+基于 Python 标准库编写的本地游戏文本翻译图形界面工具，支持 **Ren'Py / RPG Maker MV·MZ** 一键实时桥接、**Unity（XUnity.AutoTranslator）** HTTP 对接及其他引擎的**剪贴板 + 悬浮字幕窗**模式，并可接入 **DeepSeek、硅基流动、OpenRouter、Ollama 及任意 OpenAI 兼容 API**（应用内热切换，需自备 API Key）。
 
-## 特点
+## 支持的游戏 / 引擎类型
+
+| 引擎 / 类型 | 接入方式 | 功能说明 |
+| :--- | :--- | :--- |
+| **Ren'Py**（Py2 / Py3） | 内置一键挂载（可逆） | 写入 `game/zz_ai_bridge.rpy`，支持 `Alt + T` 切换原文/译文、可选中文字体注入，以及 `tl/<lang>/` 离线批量翻译 |
+| **RPG Maker MV / MZ** | 内置一键挂载（可逆） | 自动备份 `plugins.js` 并挂载桥接插件，支持 `Alt + T` 切换与一键还原 |
+| **Unity**（需配合 XUnity.AutoTranslator） | 本地 HTTP 桥接 | 提供兼容 `CustomTranslate` 的 `GET /api/translate` 接口（默认端口 `18765`） |
+| **其他引擎**（如 Godot / KiriKiri / TyranoScript / UE 等） | 剪贴板监听 + 置顶悬浮字幕窗 | 不内置 C++ 注入 DLL，可配合 Textractor、LunaTranslator、OCR 工具或手动复制使用 |
+
+> 说明：仅适用于本地离线场景学习测试，请勿注入带反作弊的联网游戏。
+
+## 支持的 API 与模型接口
+
+- **预置模板**：DeepSeek（官方）、硅基流动（SiliconFlow）、OpenRouter、本地 Ollama
+- **通用兼容**：任意 OpenAI 兼容 Chat Completions 接口（自定义 `Base URL`、`API Key`、`Model`、`Headers` 与系统提示词）
+- **切换与容灾**：支持无限添加多账号/多 Key、右上角下拉框**免重启实时切换**、单游戏独立绑定 API，以及失败自动故障转移（Failover）
+- **支持语言**：内置自动检测（`auto`）、简/繁中文、英、日、韩、俄、法、德、西、葡、意、越、泰、印尼语（支持自定义语言名称）
+
+##特点
 
 - 仅使用 Python 标准库（`tkinter`、`http.server`、`urllib`、`sqlite3`），无需安装第三方依赖。
 - 支持多配置管理与应用内实时切换 API（需自行填写合法 API 密钥或连接本地模型）。
