@@ -1,0 +1,17 @@
+data/
+*.db
+*.db-journal
+*.ttf
+*.otf
+*.ttc
+*.bak
+*.speed_bak
+*.exe_bak
+*.ai_bak
+*.tmp
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+*.exe
